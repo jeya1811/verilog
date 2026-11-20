@@ -214,7 +214,7 @@ module tb_alu_8;
     .zero(zero), .carry(carry), .sign(sign), .overflow(overflow)
   );
   initial begin
-    for(i= 0; i< 2** (2* Width+ 3); i+= 1) begin
+    for(i= 0; i< 2** (2* Width+ 3); i= i+ 1) begin
       {opcode, in0, in1}= i; #10;
     end
     $finish;

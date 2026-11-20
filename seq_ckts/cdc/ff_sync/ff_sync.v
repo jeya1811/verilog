@@ -14,7 +14,7 @@ module ff_sync #(
     if(rst)
       sync<= 1'b0;
     else begin
-      for(i= 0; i< Flop_Count; i+= 1) begin
+      for(i= 0; i< Flop_Count; i= i+ 1) begin
         if(i== 0)
           sync[i]<= in;
         else

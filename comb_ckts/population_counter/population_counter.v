@@ -9,9 +9,9 @@ module population_counter #(
   integer i;
   always @(*) begin
     out= 'b0;
-    for(i= 0; i< Width; i+= 1) begin
+    for(i= 0; i< Width; i= i+ 1) begin
       if(in[i])
-        out+= 1;
+        out= out+ 1;
     end
   end
 endmodule
@@ -31,7 +31,7 @@ module tb_population_counter;
     .out(out)
   );
   initial begin
-    for(i= 0; i< 2** Width; i+= 1) begin
+    for(i= 0; i< 2** Width; i= i+ 1) begin
       in= i; #10;
     end
     $finish;

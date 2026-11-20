@@ -97,7 +97,7 @@ module tb_tristate_gate;
     .out_not_if_0(out_not_if_0), .out_not_if_1(out_not_if_1)
   );
   initial begin
-    for(i= 0; i< 2** (Width+ 1); i+= 1) begin
+    for(i= 0; i< 2** (Width+ 1); i= i+ 1) begin
       {en, in}= i; #10;
     end
     $finish;

@@ -43,7 +43,7 @@ module tb_demux_1to8;
     .out4(out4), .out5(out5), .out6(out6), .out7(out7)
   );
   initial begin
-    for(i= 0; i< 2** (Width+ 3); i+= 1) begin
+    for(i= 0; i< 2** (Width+ 3); i= i+ 1) begin
       {sel, in}= i; #10;
     end
     $finish;

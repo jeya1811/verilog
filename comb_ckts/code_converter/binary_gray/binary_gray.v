@@ -62,7 +62,7 @@ module tb_binary_gray;
     .out_binary(out_binary)
   );
   initial begin
-    for(i= 0; i< 2** Width; i+= 1) begin
+    for(i= 0; i< 2** Width; i= i+ 1) begin
       in= i; #10;
     end
     $finish;

@@ -20,7 +20,7 @@ module tb_full_subtractor;
     .diff(diff), .bout(bout)
   );
   initial begin
-    for(i= 0; i< 2** 3; i+= 1) begin
+    for(i= 0; i< 2** 3; i= i+ 1) begin
       {in0, in1, bin}= i; #10;
     end
     $finish;

@@ -11,8 +11,8 @@ module leading_zero_detector #(
     out= 'b0;
     i= 0;
     while((i< Width)&& (!in[Width-1-i])) begin
-      out+= 1;
-      i+= 1;
+      out= out+ 1;
+      i= i+ 1;
     end
   end
 endmodule
@@ -32,7 +32,7 @@ module tb_leading_zero_detector;
     .out(out)
   );
   initial begin
-    for(i= 0; i< 2** Width; i+= 1) begin
+    for(i= 0; i< 2** Width; i= i+ 1) begin
       in= i; #10;
     end
     $finish;

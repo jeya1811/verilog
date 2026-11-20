@@ -87,14 +87,14 @@ module tb_universal_shift_reg;
     in_seq= 8'b01011001;
     clk= 1'b0; rst= 1'b1;
     #10; rst= 1'b0;
-    for(i= 0; i< 2** Width; i+= 1) begin
+    for(i= 0; i< 2** Width; i= i+ 1) begin
       load= 1'b1; dir= 1'b1; parallel_in= i; serial_in= in_seq[i% 8]; #10;
       load= 1'b0;
-      for(j= 0; j< Width-1; j+= 1)
+      for(j= 0; j< Width-1; j= j+ 1)
         #10;
       load= 1'b1; dir= 1'b0; parallel_in= i; serial_in= in_seq[i% 8]; #10;
       load= 1'b0;
-      for(j= 0; j< Width-1; j+= 1)
+      for(j= 0; j< Width-1; j= j+ 1)
         #10;
     end
     $finish;

@@ -26,7 +26,7 @@ module tb_comparator;
     .out_gt(out_gt), .out_eq(out_eq), .out_lt(out_lt)
   );
   initial begin
-    for(i= 0; i< 2** (2* Width); i+= 1) begin
+    for(i= 0; i< 2** (2* Width); i= i+ 1) begin
       {in0, in1}= i; #10;
     end
     $finish;

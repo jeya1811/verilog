@@ -42,7 +42,7 @@ module tb_mux_8to1;
     .out(out)
   );
   initial begin
-    for(i= 0; i< 2** (8* Width+ 4); i+= 1) begin
+    for(i= 0; i< 2** (8* Width+ 4); i= i+ 1) begin
       {sel, in0, in1, in2, in3, in4, in5, in6, in7}= i; #10;
     end
     $finish;

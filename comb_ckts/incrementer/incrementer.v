@@ -24,7 +24,7 @@ module tb_incrementer;
     .out(out)
   );
   initial begin
-    for(i= 0; i< 2** Width; i+= 1) begin
+    for(i= 0; i< 2** Width; i= i+ 1) begin
       in= i; #10;
     end
     $finish;

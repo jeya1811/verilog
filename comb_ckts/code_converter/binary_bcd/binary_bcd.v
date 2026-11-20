@@ -31,10 +31,10 @@ module binary_to_bcd #(
   always @(*) begin
     temp= 'b0;
     temp[Width-1:0]= in;
-    for(i= 0; i< Width; i+= 1) begin
-      for(j= 0; j< ((Width*1233+4095)/4096)*4; j+= 1) begin
+    for(i= 0; i< Width; i= i+ 1) begin
+      for(j= 0; j< ((Width*1233+4095)/4096)*4; j= j+ 1) begin
         if(temp[Width+j*4+:4]>=5)
-          temp[Width+j*4+:4]+= 3;
+          temp[Width+j*4+:4] = temp[Width+j*4+:4] + 3;
       end
       temp<<= 1;
     end
@@ -53,9 +53,9 @@ module bcd_to_binary #(
   always @(*) begin
     temp= 'b0;
     temp[((((Width*1233+4095)/4096)*4)+Width)-1:Width]= in;
-    for(i= 0; i< Width; i+= 1) begin
+    for(i= 0; i< Width; i= i+ 1) begin
       temp>>= 1;
-      for(j= 0; j< (Width*1233+4095)/4096; j+= 1) begin
+      for(j= 0; j< (Width*1233+4095)/4096; j= j+ 1) begin
         if(temp[Width+j*4+:4]>=8)
           temp[Width+j*4+:4]-= 3;
       end
@@ -81,7 +81,7 @@ module tb_binary_bcd;
     .out_binary(out_binary)
   );
   initial begin
-    for(i= 0; i< 2** Width; i+= 1) begin
+    for(i= 0; i< 2** Width; i= i+ 1) begin
       in= i; #10;
     end
     $finish;

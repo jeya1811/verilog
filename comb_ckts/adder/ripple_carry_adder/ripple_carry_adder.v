@@ -51,7 +51,7 @@ module tb_ripple_carry_adder;
     .cout(cout)
   );
   initial begin
-    for(i= 0; i< 2** (2* Width+ 1); i+= 1) begin
+    for(i= 0; i< 2** (2* Width+ 1); i= i+ 1) begin
       {in0, in1, cin}= i; #10;
     end
     $finish;

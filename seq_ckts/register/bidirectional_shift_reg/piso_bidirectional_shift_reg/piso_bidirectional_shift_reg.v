@@ -78,14 +78,14 @@ module tb_piso_bidirectional_shift_reg;
   initial begin
     clk= 1'b0; rst= 1'b1;
     #10; rst= 1'b0;
-    for(i= 0; i< 2** Width; i+= 1) begin
+    for(i= 0; i< 2** Width; i= i+ 1) begin
       load= 1'b1; dir= 1'b1; in= i; #10;
       load= 1'b0;
-      for(j= 0; j< Width-1; j+= 1)
+      for(j= 0; j< Width-1; j= j+ 1)
         #10;
       load= 1'b1; dir= 1'b0; in= i; #10;
       load= 1'b0;
-      for(j= 0; j< Width-1; j+= 1)
+      for(j= 0; j< Width-1; j= j+ 1)
         #10;
     end
     $finish;

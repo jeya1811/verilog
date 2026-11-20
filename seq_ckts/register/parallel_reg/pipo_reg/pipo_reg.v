@@ -52,7 +52,7 @@ module tb_pipo_reg;
   initial begin
     clk= 1'b0; rst= 1'b1;
     #10; rst= 1'b0;
-    for(i= 0; i< 2** Width; i+= 1) begin
+    for(i= 0; i< 2** Width; i= i+ 1) begin
       in= i; #10;
     end
     $finish;

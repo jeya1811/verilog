@@ -60,7 +60,7 @@ module tb_async_down_counter;
   initial begin
     clk= 1'b0; rst= 1'b1;
     #10; rst= 1'b0;
-    for(i= 0; i< 2** Width; i+= 1)
+    for(i= 0; i< 2** Width; i= i+ 1)
       #10;
     $finish;
   end

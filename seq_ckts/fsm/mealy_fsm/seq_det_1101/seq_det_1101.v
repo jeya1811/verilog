@@ -96,7 +96,7 @@ module tb_seq_det_1101;
     in_seq= 8'b11011011;
     clk= 1'b0; rst= 1'b1;
     #10; rst= 1'b0;
-    for(i= 0; i< 8; i+= 1) begin
+    for(i= 0; i< 8; i= i+ 1) begin
       in= in_seq[i]; #10;
     end
     $finish;

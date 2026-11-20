@@ -21,7 +21,7 @@ module tb_decoder_3to8;
     .out(out)
   );
   initial begin
-    for(i= 0; i< 2** 3; i+= 1) begin
+    for(i= 0; i< 2** 3; i= i+ 1) begin
       in= i; #10;
     end
     $finish;

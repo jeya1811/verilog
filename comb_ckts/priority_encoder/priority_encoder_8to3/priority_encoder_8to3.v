@@ -31,7 +31,7 @@ module tb_priority_encoder_8to3;
     .out(out)
   );
   initial begin
-    for(i= 0; i< 2** 8; i+= 1) begin
+    for(i= 0; i< 2** 8; i= i+ 1) begin
       in= i; #10;
     end
     $finish;

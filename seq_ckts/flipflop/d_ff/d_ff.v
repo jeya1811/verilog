@@ -37,7 +37,7 @@ module tb_d_ff;
   initial begin
     clk= 1'b0; rst= 1'b1;
     #10; rst= 1'b0;
-    for(i= 0; i< 2** 1; i+= 1) begin
+    for(i= 0; i< 2** 1; i= i+ 1) begin
       d= i; #10;
     end
     $finish;

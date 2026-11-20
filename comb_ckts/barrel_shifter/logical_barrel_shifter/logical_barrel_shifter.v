@@ -86,7 +86,7 @@ module tb_logical_barrel_shifter;
     .out_logical_left_rotate(out_logical_left_rotate), .out_logical_right_rotate(out_logical_right_rotate)
   );
   initial begin
-    for(i= 0; i< 2** Width; i+= 1) begin
+    for(i= 0; i< 2** Width; i= i+ 1) begin
       in= i; #10;
     end
     $finish;

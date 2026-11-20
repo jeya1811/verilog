@@ -38,7 +38,7 @@ module tb_sr_latch;
   initial begin
     rst= 1'b1; #10;
     rst= 1'b0;
-    for(i= 0; i< 2** 3; i+= 1) begin
+    for(i= 0; i< 2** 3; i= i+ 1) begin
       {en, s, r}= i; #10;
     end
     $finish;

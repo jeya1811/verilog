@@ -77,10 +77,10 @@ module tb_sipo_bidirectional_shift_reg;
     in_seq= 8'b10111001;
     clk= 1'b0; rst= 1'b1;
     #10; rst= 1'b0;
-    for(i= 0; i< 2** 3; i+= 1) begin
+    for(i= 0; i< 2** 3; i= i+ 1) begin
       dir= 1'b1; in= in_seq[7-i]; #10;
     end
-    for(i= 0; i< 2** 3; i+= 1) begin
+    for(i= 0; i< 2** 3; i= i+ 1) begin
       dir= 1'b0; in= in_seq[7-i]; #10;
     end
     $finish;

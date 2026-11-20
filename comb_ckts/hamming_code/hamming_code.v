@@ -42,16 +42,16 @@ module hamming_encoder #(
   always @(*) begin
     data_idx= 0;
     code= 'b0;
-    for(pos= 1; pos<= Code_Width; pos+= 1) begin
+    for(pos= 1; pos<= Code_Width; pos= pos+ 1) begin
       if((pos& (pos- 1))!= 0) begin
         code[pos]= in_data[data_idx];
-        data_idx+= 1;
+        data_idx= data_idx+ 1;
       end
       else
         code[pos]= Parity;
     end
-    for(parity_idx= 0; parity_idx< Parity_Width; parity_idx+= 1) begin
-      for(pos= 1; pos<= Code_Width; pos+= 1) begin
+    for(parity_idx= 0; parity_idx< Parity_Width; parity_idx= parity_idx+ 1) begin
+      for(pos= 1; pos<= Code_Width; pos= pos+ 1) begin
         if(((pos>> parity_idx)& 1)&& (pos!= (1<< parity_idx)))
           code[1<< parity_idx]= code[1<< parity_idx]^ code[pos];
       end
@@ -82,9 +82,9 @@ module hamming_decoder #(
     syndrome= 'b0;
     code= in_code[Code_Width-1:0];
     overall_syndrome= Parity^ (^in_code);
-    for(syndrome_idx= 0; syndrome_idx< Syndrome_Width; syndrome_idx+= 1) begin
+    for(syndrome_idx= 0; syndrome_idx< Syndrome_Width; syndrome_idx= syndrome_idx+ 1) begin
       syndrome[syndrome_idx]= Parity;
-      for(pos= 1; pos<= Code_Width; pos+= 1) begin
+      for(pos= 1; pos<= Code_Width; pos= pos+ 1) begin
         if((pos>> syndrome_idx)& 1)
           syndrome[syndrome_idx]= syndrome[syndrome_idx]^ code[pos];
       end
@@ -105,10 +105,10 @@ module hamming_decoder #(
         out_error= 'b00;
     end
     if(out_error< 2) begin
-      for(pos= 1; pos<= Code_Width; pos+= 1) begin
+      for(pos= 1; pos<= Code_Width; pos= pos+ 1) begin
         if((pos& (pos- 1))!= 0) begin
           out_data[data_idx]= code[pos];
-          data_idx+= 1;
+          data_idx= data_idx+ 1;
         end
       end
     end
@@ -138,7 +138,7 @@ module tb_hamming_code;
     .out_error(out_error)
   );
   initial begin
-    for(i= 0; i< 2** Width; i+= 1) begin
+    for(i= 0; i< 2** Width; i= i+ 1) begin
       in_data= i; #10;
     end
     $finish;

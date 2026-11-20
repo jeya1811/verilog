@@ -36,7 +36,7 @@ module tb_d_latch;
   initial begin
     rst= 1'b1; #10;
     rst= 1'b0;
-    for(i= 0; i< 2** 2; i+= 1) begin
+    for(i= 0; i< 2** 2; i= i+ 1) begin
       {en, d}= i; #10;
     end
     $finish;

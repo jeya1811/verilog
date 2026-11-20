@@ -22,7 +22,7 @@ module tb_decoder_1to2;
     .out(out)
   );
   initial begin
-    for(i= 0; i< 2** 1; i+= 1) begin
+    for(i= 0; i< 2** 1; i= i+ 1) begin
       in= i; #10;
     end
     $finish;

@@ -27,7 +27,7 @@ module tb_mux_2to1;
     .out(out)
   );
   initial begin
-    for(i= 0; i< 2** (2* Width+ 1); i+= 1) begin
+    for(i= 0; i< 2** (2* Width+ 1); i= i+ 1) begin
       {sel, in0, in1}= i; #10;
     end
     $finish;

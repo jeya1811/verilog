@@ -71,7 +71,7 @@ module tb_parity_code;
     .out_error(out_error)
   );
   initial begin
-    for(i= 0; i< 2** Width; i+= 1) begin
+    for(i= 0; i< 2** Width; i= i+ 1) begin
       in_data= i; #10;
     end
     $finish;

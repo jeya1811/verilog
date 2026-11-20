@@ -271,7 +271,7 @@ module tb_gates_by_nand;
     .out_nand(out_nand), .out_nor(out_nor), .out_xor(out_xor), .out_xnor(out_xnor)
   );
   initial begin
-    for(i= 0; i< 2** (2* Width); i+= 1) begin
+    for(i= 0; i< 2** (2* Width); i= i+ 1) begin
       {in0, in1}= i; #10;
     end
     $finish;

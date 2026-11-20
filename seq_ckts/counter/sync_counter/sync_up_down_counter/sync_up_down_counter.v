@@ -63,10 +63,10 @@ module tb_sync_up_down_counter;
     clk= 1'b0; rst= 1'b1;
     #10; rst= 1'b0;
     dir= 1'b0;
-    for(i= 0; i< 2** Width; i+= 1)
+    for(i= 0; i< 2** Width; i= i+ 1)
       #10;
     dir= 1'b1;
-    for(i= 0; i< 2** Width; i+= 1)
+    for(i= 0; i< 2** Width; i= i+ 1)
       #10;
     $finish;
   end

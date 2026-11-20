@@ -20,7 +20,7 @@ module tb_full_adder;
     .sum(sum), .cout(cout)
   );
   initial begin
-    for(i= 0; i< 2** 3; i+= 1) begin
+    for(i= 0; i< 2** 3; i= i+ 1) begin
       {in0, in1, cin}= i; #10;
     end
     $finish;

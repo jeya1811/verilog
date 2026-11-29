@@ -37,7 +37,6 @@ module tb_ff_sync;
   reg clk, rst;
   reg [Width-1:0] in;
   wire [Width-1:0] out;
-  integer i;
   ff_sync #(
     .Width(Width),
     .FF_Count(FF_Count)

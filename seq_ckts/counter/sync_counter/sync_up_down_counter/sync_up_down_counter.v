@@ -10,18 +10,20 @@ module sync_up_down_counter #(
   genvar i;
   generate
     for(i= 0; i< Width; i= i+ 1) begin: up_down
-      if(i== 0)
+      if(i== 0) begin
         t_ff u(
           .clk(clk), .rst(rst),
           .t(1'b1),
           .q(out[i])
         );
-      else
+      end
+      else begin
         t_ff u(
           .clk(clk), .rst(rst),
-          .t(dir? &(~out[i-1:0]): &(out[i-1:0])),
+          .t((dir!= 1'b0)? &(~out[i-1:0]): &(out[i-1:0])),
           .q(out[i])
         );
+      end
     end
   endgenerate
 endmodule
@@ -32,13 +34,19 @@ module t_ff(
   output reg q
 );
   always @(posedge clk or posedge rst) begin
-    if(rst)
+    if(rst!= 1'b0) begin
       q<= 1'b0;
-    else
+    end
+    else begin
       case(t)
-        1'b0: q<= q;
-        1'b1: q<= ~q;
+        1'b0: begin
+          q<= q;
+        end
+        1'b1: begin
+          q<= ~q;
+        end
       endcase
+    end
   end
 endmodule
 
@@ -63,11 +71,13 @@ module tb_sync_up_down_counter;
     clk= 1'b0; rst= 1'b1;
     #10; rst= 1'b0;
     dir= 1'b0;
-    for(i= 0; i< 2** Width; i= i+ 1)
+    for(i= 0; i< 2** Width; i= i+ 1) begin
       #10;
+    end
     dir= 1'b1;
-    for(i= 0; i< 2** Width; i= i+ 1)
+    for(i= 0; i< 2** Width; i= i+ 1) begin
       #10;
+    end
     $finish;
   end
   initial begin

@@ -21,7 +21,7 @@ module tb_half_adder;
   );
   initial begin
     for(i= 0; i< 2** 2; i= i+ 1) begin
-      {in0, in1}= i; #10;
+      {in0, in1}= i[1:0]; #10;
     end
     $finish;
   end

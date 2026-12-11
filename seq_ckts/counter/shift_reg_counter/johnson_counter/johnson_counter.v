@@ -9,18 +9,20 @@ module johnson_counter #(
   genvar i;
   generate
     for(i= 0; i< Width; i= i+ 1) begin: johnson
-      if(i== Width-1)
+      if(i== Width-1) begin
         d_ff u(
           .clk(clk), .rst(rst),
           .d(~out[0]),
           .q(out[i])
         );
-      else
+      end
+      else begin
         d_ff u(
           .clk(clk), .rst(rst),
           .d(out[i+1]),
           .q(out[i])
         );
+      end
     end
   endgenerate
 endmodule
@@ -31,10 +33,12 @@ module d_ff(
   output reg q
 );
   always @(posedge clk or posedge rst) begin
-    if(rst)
+    if(rst!= 1'b0) begin
       q<= 1'b0;
-    else
+    end
+    else begin
       q<= d;
+    end
   end
 endmodule
 
@@ -56,8 +60,9 @@ module tb_johnson_counter;
   initial begin
     clk= 1'b0; rst= 1'b1;
     #10; rst= 1'b0;
-    for(i= 0; i< 2* Width; i= i+ 1)
+    for(i= 0; i< 2* Width; i= i+ 1) begin
       #10;
+    end
     $finish;
   end
   initial begin

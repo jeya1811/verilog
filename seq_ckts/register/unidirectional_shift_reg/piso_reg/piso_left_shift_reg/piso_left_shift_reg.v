@@ -12,18 +12,20 @@ module piso_left_shift_reg #(
   genvar i;
   generate
     for(i= 0; i< Width; i= i+ 1) begin: piso_left
-      if(i== 0)
+      if(i== 0) begin
         d_ff u(
           .clk(clk), .rst(rst),
-          .d(load? in[i]: 1'b0),
+          .d((load!= 1'b0)? in[i]: 1'b0),
           .q(tout[i])
         );
-      else
+      end
+      else begin
         d_ff u(
           .clk(clk), .rst(rst),
-          .d(load? in[i]: tout[i-1]),
+          .d((load!= 1'b0)? in[i]: tout[i-1]),
           .q(tout[i])
         );
+      end
     end
   endgenerate
   assign out= tout[Width-1];
@@ -35,10 +37,12 @@ module d_ff(
   output reg q
 );
   always @(posedge clk or posedge rst) begin
-    if(rst)
+    if(rst!= 1'b0) begin
       q<= 1'b0;
-    else
+    end
+    else begin
       q<= d;
+    end
   end
 endmodule
 
@@ -65,10 +69,11 @@ module tb_piso_left_shift_reg;
     clk= 1'b0; rst= 1'b1;
     #10; rst= 1'b0;
     for(i= 0; i< 2** Width; i= i+ 1) begin
-      load= 1'b1; in= i; #10;
+      load= 1'b1; in= i[Width-1:0]; #10;
       load= 1'b0;
-      for(j= 0; j< Width-1; j= j+ 1)
+      for(j= 0; j< Width-1; j= j+ 1) begin
         #10;
+      end
     end
     $finish;
   end

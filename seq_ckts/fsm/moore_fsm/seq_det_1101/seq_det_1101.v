@@ -25,25 +25,43 @@ module seq_det_non_overlap(
   localparam [2:0] S0= 3'd0, S1= 3'd1, S2= 3'd2, S3= 3'd3, S4= 3'd4;
   reg [2:0] state, next_state;
   always @(posedge clk or posedge rst) begin
-    if(rst)
+    if(rst!= 1'b0) begin
       state<= S0;
-    else
+    end
+    else begin
       state<= next_state;
+    end
   end
   always @(*) begin
     case(state)
-      S0: next_state= in? S1: S0;
-      S1: next_state= in? S2: S0;
-      S2: next_state= in? S1: S3;
-      S3: next_state= in? S4: S0;
-      S4: next_state= S0;
-      default: next_state= S0;
+      S0: begin
+        next_state= (in!= 1'b0)? S1: S0;
+      end
+      S1: begin
+        next_state= (in!= 1'b0)? S2: S0;
+      end
+      S2: begin
+        next_state= (in!= 1'b0)? S1: S3;
+      end
+      S3: begin
+        next_state= (in!= 1'b0)? S4: S0;
+      end
+      S4: begin
+        next_state= S0;
+      end
+      default: begin
+        next_state= S0;
+      end
     endcase
   end
   always @(*)begin
     case(state)
-      S4: out= 1'b1;
-      default: out= 1'b0;
+      S4: begin
+        out= 1'b1;
+      end
+      default: begin
+        out= 1'b0;
+      end
     endcase
   end
 endmodule
@@ -56,25 +74,43 @@ module seq_det_overlap(
   localparam [2:0] S0= 3'd0, S1= 3'd1, S2= 3'd2, S3= 3'd3, S4= 3'd4;
   reg [2:0] state, next_state;
   always @(posedge clk or posedge rst) begin
-    if(rst)
+    if(rst!= 1'b0) begin
       state<= S0;
-    else
+    end
+    else begin
       state<= next_state;
+    end
   end
   always @(*) begin
     case(state)
-      S0: next_state= in? S1: S0;
-      S1: next_state= in? S2: S0;
-      S2: next_state= in? S1: S3;
-      S3: next_state= in? S4: S0;
-      S4: next_state= in? S2: S0;
-      default: next_state= S0;
+      S0: begin
+        next_state= (in!= 1'b0)? S1: S0;
+      end
+      S1: begin
+        next_state= (in!= 1'b0)? S2: S0;
+      end
+      S2: begin
+        next_state= (in!= 1'b0)? S1: S3;
+      end
+      S3: begin
+        next_state= (in!= 1'b0)? S4: S0;
+      end
+      S4: begin
+        next_state= (in!= 1'b0)? S2: S0;
+      end
+      default: begin
+        next_state= S0;
+      end
     endcase
   end
   always @(*)begin
     case(state)
-      S4: out= 1'b1;
-      default: out= 1'b0;
+      S4: begin
+        out= 1'b1;
+      end
+      default: begin
+        out= 1'b0;
+      end
     endcase
   end
 endmodule

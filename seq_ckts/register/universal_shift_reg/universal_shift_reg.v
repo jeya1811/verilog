@@ -14,35 +14,39 @@ module universal_shift_reg #(
   genvar i;
   generate
     for(i= 0; i< Width; i= i+ 1) begin: universal
-      if(Width== 1)
+      if(Width== 1) begin
         d_ff u(
           .clk(clk), .rst(rst),
-          .d(load? parallel_in[i]: serial_in),
+          .d((load!= 1'b0)? parallel_in[i]: serial_in),
           .q(tout[i])
         );
+      end
       else begin
-        if(i== 0)
+        if(i== 0) begin
           d_ff u(
             .clk(clk), .rst(rst),
-            .d(load? parallel_in[i]: dir? tout[i+1]: serial_in),
+            .d((load!= 1'b0)? parallel_in[i]: (dir!= 1'b0)? tout[i+1]: serial_in),
             .q(tout[i])
           );
-        else if(i== Width-1)
+        end
+        else if(i== Width-1) begin
           d_ff u(
             .clk(clk), .rst(rst),
-            .d(load? parallel_in[i]: dir? serial_in: tout[i-1]),
+            .d((load!= 1'b0)? parallel_in[i]: (dir!= 1'b0)? serial_in: tout[i-1]),
             .q(tout[i])
           );
-        else
+        end
+        else begin
           d_ff u(
             .clk(clk), .rst(rst),
-            .d(load? parallel_in[i]: dir? tout[i+1]: tout[i-1]),
+            .d((load!= 1'b0)? parallel_in[i]: (dir!= 1'b0)? tout[i+1]: tout[i-1]),
             .q(tout[i])
           );
+        end
       end
     end
   endgenerate
-  assign serial_out= dir? tout[0]: tout[Width-1];
+  assign serial_out= (dir!= 1'b0)? tout[0]: tout[Width-1];
   assign parallel_out= tout;
 endmodule
 
@@ -52,10 +56,12 @@ module d_ff(
   output reg q
 );
   always @(posedge clk or posedge rst) begin
-  if(rst)
-    q<= 1'b0;
-  else
-    q<= d;
+    if(rst!= 1'b0) begin
+      q<= 1'b0;
+    end
+    else begin
+      q<= d;
+    end
   end
 endmodule
 
@@ -88,14 +94,16 @@ module tb_universal_shift_reg;
     clk= 1'b0; rst= 1'b1;
     #10; rst= 1'b0;
     for(i= 0; i< 2** Width; i= i+ 1) begin
-      load= 1'b1; dir= 1'b1; parallel_in= i; serial_in= in_seq[i% 8]; #10;
+      load= 1'b1; dir= 1'b1; parallel_in= i[Width-1:0]; serial_in= in_seq[i% 8]; #10;
       load= 1'b0;
-      for(j= 0; j< Width-1; j= j+ 1)
+      for(j= 0; j< Width-1; j= j+ 1) begin
         #10;
-      load= 1'b1; dir= 1'b0; parallel_in= i; serial_in= in_seq[i% 8]; #10;
+      end
+      load= 1'b1; dir= 1'b0; parallel_in= i[Width-1:0]; serial_in= in_seq[i% 8]; #10;
       load= 1'b0;
-      for(j= 0; j< Width-1; j= j+ 1)
+      for(j= 0; j< Width-1; j= j+ 1) begin
         #10;
+      end
     end
     $finish;
   end

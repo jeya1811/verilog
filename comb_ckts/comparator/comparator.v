@@ -27,7 +27,7 @@ module tb_comparator;
   );
   initial begin
     for(i= 0; i< 2** (2* Width); i= i+ 1) begin
-      {in0, in1}= i; #10;
+      {in0, in1}= i[2*Width-1:0]; #10;
     end
     $finish;
   end

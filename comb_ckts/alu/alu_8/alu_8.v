@@ -18,9 +18,9 @@ module alu_8 #(
     .out(out),
     .carry(carry)
   );
-  assign zero= (out== 'b0);
+  assign zero= (out== {Width{1'b0}});
   assign sign= out[Width-1];
-  assign overflow= (opcode== 3'b100)? (~sign_diff& sign_change): (opcode== 3'b101)? (sign_diff& sign_change): 'bx;
+  assign overflow= (opcode== 3'b100)? (~sign_diff& sign_change): (opcode== 3'b101)? (sign_diff& sign_change): 1'bx;
 endmodule
 
 module mux_8to1 #(
@@ -86,12 +86,20 @@ module mux_8to1 #(
     .cout(cout_right_shift)
   );
   always @(*) begin
-    carry= 'bx;
+    carry= 1'bx;
     case(sel)
-      3'b000: out= out_and;
-      3'b001: out= out_or;
-      3'b010: out= out_not;
-      3'b011: out= out_xor;
+      3'b000: begin
+        out= out_and;
+      end
+      3'b001: begin
+        out= out_or;
+      end
+      3'b010: begin
+        out= out_not;
+      end
+      3'b011: begin
+        out= out_xor;
+      end
       3'b100: begin
         out= out_add;
         carry= cout_add;
@@ -109,8 +117,8 @@ module mux_8to1 #(
         carry= cout_right_shift;
       end
       default: begin
-        out= 'bx;
-        carry= 'bx;
+        out= {Width{1'bx}};
+        carry= 1'bx;
       end
     endcase
   end
@@ -215,7 +223,7 @@ module tb_alu_8;
   );
   initial begin
     for(i= 0; i< 2** (2* Width+ 3); i= i+ 1) begin
-      {opcode, in0, in1}= i; #10;
+      {opcode, in0, in1}= i[2*Width+2:0]; #10;
     end
     $finish;
   end

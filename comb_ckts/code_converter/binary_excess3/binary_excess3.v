@@ -27,21 +27,24 @@ module binary_to_excess3 #(
   input [Width-1:0] in,
   output reg [(((Width*1233+4095)/4096)*4)-1:0] out
 );
-  reg [((((Width*1233+4095)/4096)*4)+Width)-1:0] temp;
+  localparam digits= (Width* 1233+ 4095)/ 4096;
+  localparam bcd= digits* 4;
+  reg [(bcd+Width)-1:0] temp;
   integer i, j;
   always @(*) begin
-    temp= 'b0;
-    temp[Width-1:0]= in;
+    temp= {{bcd{1'b0}}, in};
     for(i= 0; i< Width; i= i+ 1) begin
-      for(j= 0; j< ((Width*1233+4095)/4096)*4; j= j+ 1) begin
-        if(temp[Width+j*4+:4]>=5)
-          temp[Width+j*4+:4] = temp[Width+j*4+:4] + 3;
+      for(j= 0; j< digits; j= j+ 1) begin
+        if(temp[Width+j*4+:4]>=4'b0101) begin
+          temp[Width+j*4+:4] = temp[Width+j*4+:4] + 4'b0011;
+        end
       end
-      temp<<= 1;
+      temp= temp<< 1;
     end
-    for(i= 0; i< ((Width*1233+4095)/4096)*4; i= i+ 1)
-      temp[Width+i*4+:4] = temp[Width+i*4+:4] + 3;
-    out= temp[((((Width*1233+4095)/4096)*4)+Width)-1:Width];
+    for(i= 0; i< digits; i= i+ 1) begin
+      temp[Width+i*4+:4] = temp[Width+i*4+:4] + 4'b0011;
+    end
+    out= temp[(bcd+Width)-1:Width];
   end
 endmodule
 
@@ -51,18 +54,21 @@ module excess3_to_binary #(
   input [(((Width*1233+4095)/4096)*4)-1:0] in,
   output reg [Width-1:0] out
 );
-  reg [((((Width*1233+4095)/4096)*4)+Width)-1:0] temp;
+  localparam digits= (Width* 1233+ 4095)/ 4096;
+  localparam bcd= digits* 4;
+  reg [(bcd+Width)-1:0] temp;
   integer i, j;
   always @(*) begin
-    temp= 'b0;
-    temp[((((Width*1233+4095)/4096)*4)+Width)-1:Width]= in;
-    for(i= 0; i< (Width*1233+4095)/4096; i= i+ 1)
-      temp[Width+i*4+:4]-= 3;
+    temp= {in, {Width{1'b0}}};
+    for(i= 0; i< digits; i= i+ 1) begin
+      temp[Width+i*4+:4]= temp[Width+i*4+:4]- 4'b0011;
+    end
     for(i= 0; i< Width; i= i+ 1) begin
-      temp>>= 1;
-      for(j= 0; j< (Width*1233+4095)/4096; j= j+ 1) begin
-        if(temp[Width+j*4+:4]>=8)
-          temp[Width+j*4+:4]-= 3;
+      temp= temp>> 1;
+      for(j= 0; j< digits; j= j+ 1) begin
+        if(temp[Width+j*4+:4]>=4'b1000) begin
+          temp[Width+j*4+:4]= temp[Width+j*4+:4]- 4'b0011;
+        end
       end
     end
     out= temp[Width-1:0];
@@ -87,7 +93,7 @@ module tb_binary_excess3;
   );
   initial begin
     for(i= 0; i< 2** Width; i= i+ 1) begin
-      in= i; #10;
+      in= i[Width-1:0]; #10;
     end
     $finish;
   end

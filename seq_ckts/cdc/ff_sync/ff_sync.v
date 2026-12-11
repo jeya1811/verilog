@@ -12,7 +12,7 @@ module ff_sync #(
   reg [Width-1:0] sync [FF_Count-1:0];
   assign out= sync[FF_Count-1];
   always @(posedge clk or posedge rst) begin
-    if(rst) begin
+    if(rst!= 1'b0) begin
       for(i= 0; i< FF_Count; i= i+ 1) begin    
         sync[i]<= 'b0;
       end

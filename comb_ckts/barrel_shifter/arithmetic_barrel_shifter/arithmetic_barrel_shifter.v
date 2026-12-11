@@ -87,7 +87,7 @@ module tb_arithmetic_barrel_shifter;
   );
   initial begin
     for(i= 0; i< 2** Width; i= i+ 1) begin
-      in= i; #10;
+      in= i[Width-1:0]; #10;
     end
     $finish;
   end

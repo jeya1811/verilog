@@ -9,11 +9,21 @@ module mux_4to1 #(
 );
   always @(*) begin
     case(sel)
-      2'b00: out= in0;
-      2'b01: out= in1;
-      2'b10: out= in2;
-      2'b11: out= in3;
-      default: out= 'b0;
+      2'b00: begin
+        out= in0;
+      end
+      2'b01: begin
+        out= in1;
+      end
+      2'b10: begin
+        out= in2;
+      end
+      2'b11: begin
+        out= in3;
+      end
+      default: begin
+        out= {Width{1'b0}};
+      end
     endcase
   end
 endmodule
@@ -36,7 +46,7 @@ module tb_mux_4to1;
   );
   initial begin
     for(i= 0; i< 2** (4* Width+ 2); i= i+ 1) begin
-      {sel, in0, in1, in2, in3}= i; #10;
+      {sel, in0, in1, in2, in3}= i[4*Width+1:0]; #10;
     end
     $finish;
   end

@@ -47,7 +47,7 @@ module parity_decoder #(
   output out_error
 );
   assign out_error= Parity^ (^in_code);
-  assign out_data= (!out_error)? in_code[Width-1:0]: 'bx;
+  assign out_data= (out_error== 1'b0)? in_code[Width-1:0]: {Width{1'bx}};
 endmodule
 
 // Testbench Module
@@ -72,7 +72,7 @@ module tb_parity_code;
   );
   initial begin
     for(i= 0; i< 2** Width; i= i+ 1) begin
-      in_data= i; #10;
+      in_data= i[Width-1:0]; #10;
     end
     $finish;
   end

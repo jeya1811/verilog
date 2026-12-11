@@ -8,9 +8,9 @@ module leading_zero_detector #(
 );
   integer i;
   always @(*) begin
-    out= 'b0;
+    out= {$clog2(Width)+ 1{1'b0}};
     i= 0;
-    while((i< Width)&& (!in[Width-1-i])) begin
+    while((i< Width)&& (in[Width-1-i]== 1'b0)) begin
       out= out+ 1;
       i= i+ 1;
     end
@@ -33,7 +33,7 @@ module tb_leading_zero_detector;
   );
   initial begin
     for(i= 0; i< 2** Width; i= i+ 1) begin
-      in= i; #10;
+      in= i[Width-1:0]; #10;
     end
     $finish;
   end

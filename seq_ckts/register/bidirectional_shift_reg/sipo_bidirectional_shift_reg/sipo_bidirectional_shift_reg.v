@@ -11,31 +11,35 @@ module sipo_bidirectional_shift_reg #(
   genvar i;
   generate
     for(i= 0; i< Width; i= i+ 1) begin: sipo_bidirectional
-      if(Width== 1)
+      if(Width== 1) begin
         d_ff u(
           .clk(clk), .rst(rst),
           .d(in),
           .q(out[i])
         );
+      end
       else begin
-        if(i== 0)
+        if(i== 0) begin
           d_ff u(
             .clk(clk) , .rst(rst),
-            .d(dir? out[i+1]: in),
+            .d((dir!= 1'b0)? out[i+1]: in),
             .q(out[i])
           );
-        else if(i== Width-1)
+        end
+        else if(i== Width-1) begin
           d_ff u(
             .clk(clk), .rst(rst),
-            .d(dir? in: out[i-1]),
+            .d((dir!= 1'b0)? in: out[i-1]),
             .q(out[i])
           );
-        else
+        end
+        else begin
           d_ff u(
             .clk(clk), .rst(rst),
-            .d(dir? out[i+1]: out[i-1]),
+            .d((dir!= 1'b0)? out[i+1]: out[i-1]),
             .q(out[i])
           );
+        end
       end
     end
   endgenerate
@@ -47,10 +51,12 @@ module d_ff(
   output reg q
 );
   always @(posedge clk or posedge rst) begin
-    if(rst)
+    if(rst!= 1'b0) begin
       q<= 1'b0;
-    else
+    end
+    else begin
       q<= d;
+    end
   end
 endmodule
 

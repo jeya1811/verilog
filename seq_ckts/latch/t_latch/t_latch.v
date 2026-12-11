@@ -8,12 +8,17 @@ module t_latch(
 );
   assign q_n= ~q;
   always @(*) begin
-    if(rst)
-      q<= 1'b0;
-    else if(en) begin
+    if(rst!= 1'b0) begin
+      q= 1'b0;
+    end
+    else if(en!= 1'b0) begin
       case(t)
-        1'b0: q<= q;
-        1'b1: q<= ~q;
+        1'b0: begin
+          q= q;
+        end
+        1'b1: begin
+          q= ~q;
+        end
       endcase
     end
   end
@@ -37,7 +42,7 @@ module tb_t_latch;
     rst= 1'b1; #10;
     rst= 1'b0;
     for(i= 0; i< 2** 2; i= i+ 1) begin
-      {en, t}= i; #10;
+      {en, t}= i[1:0]; #10;
     end
     $finish;
   end

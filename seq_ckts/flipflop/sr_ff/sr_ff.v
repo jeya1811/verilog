@@ -8,14 +8,23 @@ module sr_ff(
 );
   assign q_n= ~q;
   always @(posedge clk or posedge rst) begin
-    if(rst)
+    if(rst!= 1'b0) begin
       q<= 1'b0;
+    end
     else begin
       case({s, r})
-        2'b00: q<= q;
-        2'b01: q<= 1'b0;
-        2'b10: q<= 1'b1;
-        2'b11: q<= 1'bx;
+        2'b00: begin
+          q<= q;
+        end
+        2'b01: begin
+          q<= 1'b0;
+        end
+        2'b10: begin
+          q<= 1'b1;
+        end
+        2'b11: begin
+          q<= 1'bx;
+        end
       endcase
     end
   end
@@ -40,7 +49,7 @@ module tb_sr_ff;
     clk= 1'b0; rst= 1'b1;
     #10; rst= 1'b0;
     for(i= 0; i< 2** 2; i= i+ 1) begin
-      {s, r}= i; #10;
+      {s, r}= i[1:0]; #10;
     end
     $finish;
   end

@@ -11,18 +11,20 @@ module siso_reg #(
   genvar i;
   generate
     for(i= 0; i< Width; i= i+ 1) begin: siso
-      if(i== 0)
+      if(i== 0) begin
         d_ff u(
           .clk(clk), .rst(rst),
           .d(in),
           .q(tout[i])
         );
-      else
+      end
+      else begin
         d_ff u(
           .clk(clk), .rst(rst),
           .d(tout[i-1]),
           .q(tout[i])
         );
+      end
     end
   endgenerate
   assign out= tout[Width-1];
@@ -34,10 +36,12 @@ module d_ff(
   output reg q
 );
   always @(posedge clk or posedge rst) begin
-    if(rst)
+    if(rst!= 1'b0) begin
       q<= 1'b0;
-    else
+    end
+    else begin
       q<= d;
+    end
   end
 endmodule
 

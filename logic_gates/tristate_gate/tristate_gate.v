@@ -45,7 +45,7 @@ module buf_if_0 #(
   input [Width-1:0] in,
   output [Width-1:0] out
 );
-  assign out= en? 'bz: in;
+  assign out= (en!= 1'b0)? {Width{1'bz}}: in;
 endmodule
 
 module buf_if_1 #(
@@ -55,7 +55,7 @@ module buf_if_1 #(
   input [Width-1:0] in,
   output [Width-1:0] out
 );
-  assign out= en? in: 'bz;
+  assign out= (en!= 1'b0)? in: {Width{1'bz}};
 endmodule
 
 module not_if_0 #(
@@ -65,7 +65,7 @@ module not_if_0 #(
   input [Width-1:0] in,
   output [Width-1:0] out
 );
-  assign out= en? 'bz: ~in;
+  assign out= (en!= 1'b0)? {Width{1'bz}}: ~in;
 endmodule
 
 module not_if_1 #(
@@ -75,7 +75,7 @@ module not_if_1 #(
   input [Width-1:0] in,
   output [Width-1:0] out
 );
-  assign out= en? ~in: 'bz;
+  assign out= (en!= 1'b0)? ~in: {Width{1'bz}};
 endmodule
 
 // Testbench Module
@@ -98,7 +98,7 @@ module tb_tristate_gate;
   );
   initial begin
     for(i= 0; i< 2** (Width+ 1); i= i+ 1) begin
-      {en, in}= i; #10;
+      {en, in}= i[Width:0]; #10;
     end
     $finish;
   end

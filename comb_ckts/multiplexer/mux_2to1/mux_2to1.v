@@ -7,7 +7,7 @@ module mux_2to1 #(
   input [Width-1:0] in0, in1,
   output [Width-1:0] out
 );
-  assign out= sel? in1: in0;
+  assign out= (sel!= 1'b0)? in1: in0;
 endmodule
 
 // Testbench Module
@@ -28,7 +28,7 @@ module tb_mux_2to1;
   );
   initial begin
     for(i= 0; i< 2** (2* Width+ 1); i= i+ 1) begin
-      {sel, in0, in1}= i; #10;
+      {sel, in0, in1}= i[2*Width:0]; #10;
     end
     $finish;
   end

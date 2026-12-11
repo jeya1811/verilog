@@ -20,10 +20,12 @@ module binary_to_gray #(
   genvar i;
   generate
     for(i= 0; i< Width; i= i+ 1) begin: bin_2_gray
-      if(i== Width-1)
+      if(i== Width-1) begin
         assign out[i]= in[i];
-      else
+      end
+      else begin
         assign out[i]= in[i]^ in[i+1];
+      end
     end
   endgenerate
 endmodule
@@ -37,10 +39,12 @@ module gray_to_bin #(
   genvar i;
   generate
     for(i= 0; i< Width; i= i+ 1) begin: gray_2_bin
-      if(i== Width-1)
+      if(i== Width-1) begin
         assign out[i]= in[i];
-      else
+      end
+      else begin
         assign out[i]= in[i]^ out[i+1];
+      end
     end
   endgenerate
 endmodule
@@ -63,7 +67,7 @@ module tb_binary_gray;
   );
   initial begin
     for(i= 0; i< 2** Width; i= i+ 1) begin
-      in= i; #10;
+      in= i[Width-1:0]; #10;
     end
     $finish;
   end

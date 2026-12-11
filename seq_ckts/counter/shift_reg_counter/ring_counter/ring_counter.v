@@ -9,28 +9,31 @@ module ring_counter #(
   genvar i;
   generate
     for(i= 0; i< Width; i= i+ 1) begin: ring
-      if(Width== 1)
+      if(Width== 1) begin
         d_ff u(
           .clk(clk), .rst(1'b0),
           .prst(rst),
           .d(out[0]),
           .q(out[0])
         );
+      end
       else begin
-        if(i== Width-1)
+        if(i== Width-1) begin
           d_ff u(
             .clk(clk), .rst(1'b0),
             .prst(rst),
             .d(out[0]),
             .q(out[i])
           );
-        else
+        end
+        else begin
           d_ff u(
             .clk(clk), .rst(rst),
             .prst(1'b0),
             .d(out[i+1]),
             .q(out[i])
           );
+        end
       end
     end
   endgenerate
@@ -43,12 +46,15 @@ module d_ff(
   output reg q
 );
   always @(posedge clk or posedge rst or posedge prst) begin
-    if(rst)
+    if(rst!= 1'b0) begin
       q<= 1'b0;
-    else if(prst)
+    end
+    else if(prst!= 1'b0) begin
       q<= 1'b1;
-    else
+    end
+    else begin
       q<= d;
+    end
   end
 endmodule
 
@@ -70,8 +76,9 @@ module tb_ring_counter;
   initial begin
     clk= 1'b0; rst= 1'b1;
     #10; rst= 1'b0;
-    for(i= 0; i< Width; i= i+ 1)
+    for(i= 0; i< Width; i= i+ 1) begin
       #10;
+    end
     $finish;
   end
   initial begin

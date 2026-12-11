@@ -12,35 +12,39 @@ module piso_bidirectional_shift_reg #(
   genvar i;
   generate
     for(i= 0; i< Width; i= i+ 1) begin: piso_bidirectional
-      if(Width== 1)
+      if(Width== 1) begin
         d_ff u(
           .clk(clk), .rst(rst),
-          .d(load? in[i]: 1'b0),
+          .d((load!= 1'b0)? in[i]: 1'b0),
           .q(tout[i])
         );
+      end
       else begin
-        if(i== 0)
+        if(i== 0) begin
           d_ff u(
             .clk(clk), .rst(rst),
-            .d(load? in[i]: dir? tout[i+1]: 1'b0),
+            .d((load!= 1'b0)? in[i]: (dir!= 1'b0)? tout[i+1]: 1'b0),
             .q(tout[i])
           );
-        else if(i== Width-1)
+        end
+        else if(i== Width-1) begin
           d_ff u(
             .clk(clk), .rst(rst),
-            .d(load? in[i]: dir? 1'b0: tout[i-1]),
+            .d((load!= 1'b0)? in[i]: (dir!= 1'b0)? 1'b0: tout[i-1]),
             .q(tout[i])
           );
-        else
+        end
+        else begin
           d_ff u(
             .clk(clk), .rst(rst),
-            .d(load? in[i]: dir? tout[i+1]: tout[i-1]),
+            .d((load!= 1'b0)? in[i]: (dir!= 1'b0)? tout[i+1]: tout[i-1]),
             .q(tout[i])
           );
+        end
       end
     end
   endgenerate
-  assign out= dir? tout[0]: tout[Width-1];
+  assign out= (dir!= 1'b0)? tout[0]: tout[Width-1];
 endmodule
 
 module d_ff(
@@ -49,10 +53,12 @@ module d_ff(
   output reg q
 );
   always @(posedge clk or posedge rst) begin
-    if(rst)
+    if(rst!= 1'b0) begin
       q<= 1'b0;
-    else
+    end
+    else begin
       q<= d;
+    end
   end
 endmodule
 
@@ -79,14 +85,16 @@ module tb_piso_bidirectional_shift_reg;
     clk= 1'b0; rst= 1'b1;
     #10; rst= 1'b0;
     for(i= 0; i< 2** Width; i= i+ 1) begin
-      load= 1'b1; dir= 1'b1; in= i; #10;
+      load= 1'b1; dir= 1'b1; in= i[Width-1:0]; #10;
       load= 1'b0;
-      for(j= 0; j< Width-1; j= j+ 1)
+      for(j= 0; j< Width-1; j= j+ 1) begin
         #10;
-      load= 1'b1; dir= 1'b0; in= i; #10;
+      end
+      load= 1'b1; dir= 1'b0; in= i[Width-1:0]; #10;
       load= 1'b0;
-      for(j= 0; j< Width-1; j= j+ 1)
+      for(j= 0; j< Width-1; j= j+ 1) begin
         #10;
+      end
     end
     $finish;
   end

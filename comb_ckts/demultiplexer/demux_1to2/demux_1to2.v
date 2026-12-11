@@ -7,8 +7,8 @@ module demux_1to2 #(
   input [Width-1:0] in,
   output [Width-1:0] out0, out1
 );
-  assign out0= sel? 'b0: in;
-  assign out1= sel? in: 'b0;
+  assign out0= (sel!= 1'b0)? {Width{1'b0}}: in;
+  assign out1= (sel!= 1'b0)? in: {Width{1'b0}};
 endmodule
 
 // Testbench Module
@@ -29,7 +29,7 @@ module tb_demux_1to2;
   );
   initial begin
     for(i= 0; i< 2** (Width+ 1); i= i+ 1) begin
-      {sel, in}= i; #10;
+      {sel, in}= i[Width:0]; #10;
     end
     $finish;
   end

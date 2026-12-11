@@ -8,15 +8,20 @@ module demux_1to4 #(
   output reg [Width-1:0] out0, out1, out2, out3
 );
   always @(*) begin
-    out0= 'b0;
-    out1= 'b0;
-    out2= 'b0;
-    out3= 'b0;
+    {out0, out1, out2, out3}= {Width* 4{1'b0}};
     case(sel)
-      2'b00: out0= in;
-      2'b01: out1= in;
-      2'b10: out2= in;
-      2'b11: out3= in;
+      2'b00: begin
+        out0= in;
+      end
+      2'b01: begin
+        out1= in;
+      end
+      2'b10: begin
+        out2= in;
+      end
+      2'b11: begin
+        out3= in;
+      end
     endcase
   end
 endmodule
@@ -39,7 +44,7 @@ module tb_demux_1to4;
   );
   initial begin
     for(i= 0; i< 2** (Width+ 2); i= i+ 1) begin
-      {sel, in}= i; #10;
+      {sel, in}= i[Width+1:0]; #10;
     end
     $finish;
   end

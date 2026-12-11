@@ -15,7 +15,7 @@ mux_4to1 #(
   .in0(in0), .in1(in1),
   .out(out)
 );
-  assign zero= (out== 'b0);
+  assign zero= (out== {Width{1'b0}});
 endmodule
 
 module mux_4to1 #(
@@ -52,11 +52,21 @@ module mux_4to1 #(
   );
   always @(*) begin
     case(sel)
-      2'b00: out= out_and;
-      2'b01: out= out_or;
-      2'b10: out= out_not;
-      2'b11: out= out_xor;
-      default: out= 'b0;
+      2'b00: begin
+        out= out_and;
+      end
+      2'b01: begin
+        out= out_or;
+      end
+      2'b10: begin
+        out= out_not;
+      end
+      2'b11: begin
+        out= out_xor;
+      end
+      default: begin
+        out= {Width{1'b0}};
+      end
     endcase
   end
 endmodule
@@ -117,7 +127,7 @@ module tb_alu_4;
   );
   initial begin
     for(i= 0; i< 2** (2* Width+ 2); i= i+ 1) begin
-      {opcode, in0, in1}= i; #10;
+      {opcode, in0, in1}= i[2*Width+1:0]; #10;
     end
     $finish;
   end

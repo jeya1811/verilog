@@ -25,10 +25,12 @@ module d_ff(
   output reg q
 );
   always @(posedge clk or posedge rst) begin
-    if(rst)
+    if(rst!= 1'b0) begin
       q<= 1'b0;
-    else
+    end
+    else begin
       q<= d;
+    end
   end
 endmodule
 
@@ -53,7 +55,7 @@ module tb_pipo_reg;
     clk= 1'b0; rst= 1'b1;
     #10; rst= 1'b0;
     for(i= 0; i< 2** Width; i= i+ 1) begin
-      in= i; #10;
+      in= i[Width-1:0]; #10;
     end
     $finish;
   end

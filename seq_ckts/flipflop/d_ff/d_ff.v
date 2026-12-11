@@ -8,12 +8,17 @@ module d_ff(
 );
   assign q_n= ~q;
   always @(posedge clk or posedge rst) begin
-    if(rst)
+    if(rst!= 1'b0) begin
       q<= 1'b0;
+    end
     else begin
       case(d)
-        1'b0: q<= 1'b0;
-        1'b1: q<= 1'b1;
+        1'b0: begin
+          q<= 1'b0;
+        end
+        1'b1: begin
+          q<= 1'b1;
+        end
       endcase
     end
   end
@@ -38,7 +43,7 @@ module tb_d_ff;
     clk= 1'b0; rst= 1'b1;
     #10; rst= 1'b0;
     for(i= 0; i< 2** 1; i= i+ 1) begin
-      d= i; #10;
+      d= i[0]; #10;
     end
     $finish;
   end

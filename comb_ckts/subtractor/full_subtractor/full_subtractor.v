@@ -21,7 +21,7 @@ module tb_full_subtractor;
   );
   initial begin
     for(i= 0; i< 2** 3; i= i+ 1) begin
-      {in0, in1, bin}= i; #10;
+      {in0, in1, bin}= i[2:0]; #10;
     end
     $finish;
   end

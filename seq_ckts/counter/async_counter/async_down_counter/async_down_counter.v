@@ -9,18 +9,20 @@ module async_down_counter #(
   genvar i;
   generate
     for(i= 0; i< Width; i= i+ 1) begin: async_down
-      if(i== 0)
+      if(i== 0) begin
         t_ff u(
           .clk(clk), .rst(rst),
           .t(1'b1),
           .q(out[i])
         );
-      else
+      end
+      else begin
         t_ff u(
           .clk(out[i-1]), .rst(rst),
           .t(1'b1),
           .q(out[i])
         );
+      end
     end
   endgenerate
 endmodule
@@ -31,12 +33,17 @@ module t_ff(
   output reg q
 );
   always @(posedge clk or posedge rst) begin
-    if(rst)
+    if(rst!= 1'b0) begin
       q<= 1'b0;
+    end
     else begin
       case(t)
-        1'b0: q<= q;
-        1'b1: q<= ~q;
+        1'b0: begin
+          q<= q;
+        end
+        1'b1: begin
+          q<= ~q;
+        end
       endcase
     end
   end
@@ -60,8 +67,9 @@ module tb_async_down_counter;
   initial begin
     clk= 1'b0; rst= 1'b1;
     #10; rst= 1'b0;
-    for(i= 0; i< 2** Width; i= i+ 1)
+    for(i= 0; i< 2** Width; i= i+ 1) begin
       #10;
+    end
     $finish;
   end
   initial begin

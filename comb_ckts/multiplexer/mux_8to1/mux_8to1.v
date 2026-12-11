@@ -10,15 +10,33 @@ module mux_8to1 #(
 );
   always @(*) begin
     case(sel)
-      3'b000: out= in0;
-      3'b001: out= in1;
-      3'b010: out= in2;
-      3'b011: out= in3;
-      3'b100: out= in4;
-      3'b101: out= in5;
-      3'b110: out= in6;
-      3'b111: out= in7;
-      default: out= 'b0;
+      3'b000: begin
+        out= in0;
+      end
+      3'b001: begin
+        out= in1;
+      end
+      3'b010: begin
+        out= in2;
+      end
+      3'b011: begin
+        out= in3;
+      end
+      3'b100: begin
+        out= in4;
+      end
+      3'b101: begin
+        out= in5;
+      end
+      3'b110: begin
+        out= in6;
+      end
+      3'b111: begin
+        out= in7;
+      end
+      default: begin
+        out= {Width{1'b0}};
+      end
     endcase
   end
 endmodule
@@ -42,8 +60,8 @@ module tb_mux_8to1;
     .out(out)
   );
   initial begin
-    for(i= 0; i< 2** (8* Width+ 4); i= i+ 1) begin
-      {sel, in0, in1, in2, in3, in4, in5, in6, in7}= i; #10;
+    for(i= 0; i< 2** (8* Width+ 3); i= i+ 1) begin
+      {sel, in0, in1, in2, in3, in4, in5, in6, in7}= i[8*Width+2:0]; #10;
     end
     $finish;
   end

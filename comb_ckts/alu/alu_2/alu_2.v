@@ -18,7 +18,7 @@ module alu_2 #(
     .out(out),
     .carry(carry)
   );
-  assign zero= (out== 'b0);
+  assign zero= (out== {Width{1'b0}});
   assign sign= out[Width-1];
   assign overflow= (opcode== 1'b0)? (~sign_diff& sign_change): (sign_diff& sign_change);
 endmodule
@@ -48,7 +48,7 @@ module mux_2to1 #(
     .bout(bout_sub)
   );
   always @(*) begin
-    carry= 'bx;
+    carry= 1'bx;
     case(sel)
       1'b0: begin
         out= out_add;
@@ -59,8 +59,8 @@ module mux_2to1 #(
         carry= bout_sub;
       end
       default: begin
-        out= 'bx;
-        carry= 'bx;
+        out= {Width{1'bx}};
+        carry= 1'bx;
       end
     endcase
   end
@@ -107,7 +107,7 @@ module tb_alu_2;
   );
   initial begin
     for(i= 0; i< 2** (2* Width+ 1); i= i+ 1) begin
-      {opcode, in0, in1}= i; #10;
+      {opcode, in0, in1}= i[2*Width:0]; #10;
     end
     $finish;
   end

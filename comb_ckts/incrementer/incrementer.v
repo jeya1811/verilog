@@ -6,7 +6,7 @@ module incrementer #(
   input [Width-1:0] in,
   output [Width-1:0] out
 );
-  assign out= in+ 'b1;
+  assign out= in+ 1'b1;
 endmodule
 
 // Testbench Module
@@ -25,7 +25,7 @@ module tb_incrementer;
   );
   initial begin
     for(i= 0; i< 2** Width; i= i+ 1) begin
-      in= i; #10;
+      in= i[Width-1:0]; #10;
     end
     $finish;
   end

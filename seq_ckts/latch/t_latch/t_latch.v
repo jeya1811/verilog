@@ -11,15 +11,20 @@ module t_latch(
     if(rst!= 1'b0) begin
       q= 1'b0;
     end
-    else if(en!= 1'b0) begin
-      case(t)
-        1'b0: begin
-          q= q;
-        end
-        1'b1: begin
-          q= ~q;
-        end
-      endcase
+    else begin
+      if(en!= 1'b0) begin
+        case(t)
+          1'b0: begin
+            q= q;
+          end
+          1'b1: begin
+            q= ~q;
+          end
+          default: begin
+            q= 1'bx;
+          end
+        endcase
+      end
     end
   end
 endmodule

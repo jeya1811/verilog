@@ -11,15 +11,10 @@ module d_latch(
     if(rst!= 1'b0) begin
       q= 1'b0;
     end
-    else if(en!= 1'b0) begin
-      case(d)
-        1'b0: begin
-          q= 1'b0;
-        end
-        1'b1: begin
-          q= 1'b1;
-        end
-      endcase
+    else begin
+      if(en!= 1'b0) begin
+        q= d;
+      end
     end
   end
 endmodule

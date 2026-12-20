@@ -25,6 +25,9 @@ module jk_ff(
         2'b11: begin
           q<= ~q;
         end
+        default: begin
+          q<= 1'bx;
+        end
       endcase
     end
   end

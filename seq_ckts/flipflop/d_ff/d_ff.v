@@ -12,14 +12,7 @@ module d_ff(
       q<= 1'b0;
     end
     else begin
-      case(d)
-        1'b0: begin
-          q<= 1'b0;
-        end
-        1'b1: begin
-          q<= 1'b1;
-        end
-      endcase
+      q<= d;
     end
   end
 endmodule

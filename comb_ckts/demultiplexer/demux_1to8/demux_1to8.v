@@ -36,6 +36,10 @@ module demux_1to8 #(
       3'b111: begin
         out7= in;
       end
+      default: begin
+        {out0, out1, out2, out3}= {Width* 4{1'b0}};
+        {out4, out5, out6, out7}= {Width* 4{1'b0}};
+      end
     endcase
   end
 endmodule

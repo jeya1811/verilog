@@ -22,6 +22,9 @@ module demux_1to4 #(
       2'b11: begin
         out3= in;
       end
+      default: begin
+        {out0, out1, out2, out3}= {Width* 4{1'b0}};
+      end
     endcase
   end
 endmodule

@@ -25,6 +25,9 @@ module sr_ff(
         2'b11: begin
           q<= 1'bx;
         end
+        default: begin
+          q<= 1'bx;
+        end
       endcase
     end
   end

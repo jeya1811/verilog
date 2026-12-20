@@ -38,14 +38,7 @@ module t_ff(
       q<= 1'b0;
     end
     else begin
-      case(t)
-        1'b0: begin
-          q<= q;
-        end
-        1'b1: begin
-          q<= ~q;
-        end
-      endcase
+      q<= (t!= 1'b0)? ~q: q;
     end
   end
 endmodule

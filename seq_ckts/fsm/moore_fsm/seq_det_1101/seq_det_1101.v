@@ -41,13 +41,13 @@ module seq_det_non_overlap(
         next_state= (in!= 1'b0)? S2: S0;
       end
       S2: begin
-        next_state= (in!= 1'b0)? S1: S3;
+        next_state= (in!= 1'b0)? S2: S3;
       end
       S3: begin
         next_state= (in!= 1'b0)? S4: S0;
       end
       S4: begin
-        next_state= S0;
+        next_state= (in!= 1'b0)? S1: S0;
       end
       default: begin
         next_state= S0;
@@ -90,7 +90,7 @@ module seq_det_overlap(
         next_state= (in!= 1'b0)? S2: S0;
       end
       S2: begin
-        next_state= (in!= 1'b0)? S1: S3;
+        next_state= (in!= 1'b0)? S2: S3;
       end
       S3: begin
         next_state= (in!= 1'b0)? S4: S0;

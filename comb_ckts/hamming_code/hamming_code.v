@@ -81,6 +81,7 @@ module hamming_decoder #(
   always @(*) begin
     data_idx= 0;
     out_error= 2'b00;
+    out_data= 2'b00;
     syndrome= {Syndrome_Width{1'b0}};
     code= in_code[Code_Width-1:0];
     overall_syndrome= Parity^ (^in_code);

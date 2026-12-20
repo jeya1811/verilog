@@ -1,5 +1,3 @@
-// Design Module
-
 module binary_gray #(
   parameter Width= 2
 )(
@@ -47,36 +45,4 @@ module gray_to_bin #(
       end
     end
   endgenerate
-endmodule
-
-// Testbench Module
-
-`timescale 1ns/1ns
-module tb_binary_gray;
-  localparam Width= 4;
-  reg [Width-1:0] in;
-  wire [Width-1:0] out_gray;
-  wire [Width-1:0] out_binary;
-  integer i;
-  binary_gray #(
-    .Width(Width)
-  ) dut(
-    .in(in),
-    .out_gray(out_gray),
-    .out_binary(out_binary)
-  );
-  initial begin
-    for(i= 0; i< 2** Width; i= i+ 1) begin
-      in= i[Width-1:0]; #10;
-    end
-    $finish;
-  end
-  initial begin
-    $dumpfile(".vcd");
-    $dumpvars(0, tb_binary_gray);
-    $display("Bit Width= %0d", Width);
-    $display("|TIME|IN|OUT_GRAY|OUT_BINARY|");
-    $display("|-|-|-|-|");
-    $monitor("|%0t|%b|%b|%b|", $time, in, out_gray, out_binary);
-  end
 endmodule

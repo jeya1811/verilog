@@ -1,5 +1,3 @@
-// Design Module
-
 module universal_shift_reg #(
   parameter Width= 2
 )(
@@ -62,57 +60,5 @@ module d_ff(
     else begin
       q<= d;
     end
-  end
-endmodule
-
-// Testbench Module
-
-`timescale 1ns/1ns
-module tb_universal_shift_reg;
-  localparam Width= 4;
-  reg clk, rst;
-  reg [7:0] in_seq;
-  reg load, dir;
-  reg serial_in;
-  reg [Width-1:0] parallel_in;
-  wire serial_out;
-  wire [Width-1:0] parallel_out;
-  integer i, j;
-  universal_shift_reg #(
-    .Width(Width)
-  ) dut(
-    .clk(clk), .rst(rst),
-    .load(load), .dir(dir),
-    .serial_in(serial_in),
-    .parallel_in(parallel_in),
-    .serial_out(serial_out),
-    .parallel_out(parallel_out)
-  );
-  always #5 clk= ~clk;
-  initial begin
-    in_seq= 8'b01011001;
-    clk= 1'b0; rst= 1'b1;
-    #10; rst= 1'b0;
-    for(i= 0; i< 2** Width; i= i+ 1) begin
-      load= 1'b1; dir= 1'b1; parallel_in= i[Width-1:0]; serial_in= in_seq[i% 8]; #10;
-      load= 1'b0;
-      for(j= 0; j< Width-1; j= j+ 1) begin
-        #10;
-      end
-      load= 1'b1; dir= 1'b0; parallel_in= i[Width-1:0]; serial_in= in_seq[i% 8]; #10;
-      load= 1'b0;
-      for(j= 0; j< Width-1; j= j+ 1) begin
-        #10;
-      end
-    end
-    $finish;
-  end
-  initial begin
-    $dumpfile(".vcd");
-    $dumpvars(0, tb_universal_shift_reg);
-    $display("FlipFlop Count= %0d", Width);
-    $display("|TIME|CLK|RST|LOAD|DIR|SERIAL_IN|PARALLEL_IN|SERIAL_OUT|PARALLEL_OUT|");
-    $display("|-|-|-|-|-|-|-|-|-|");
-    $monitor("|%0t|%b|%b|%b|%b|%b|%b|%b|%b|", $time, clk, rst, load, dir, serial_in, parallel_in, serial_out, parallel_out);
   end
 endmodule

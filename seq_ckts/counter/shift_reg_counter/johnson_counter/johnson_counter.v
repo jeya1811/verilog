@@ -1,5 +1,3 @@
-// Design Module
-
 module johnson_counter #(
   parameter Width= 2
 )(
@@ -39,38 +37,5 @@ module d_ff(
     else begin
       q<= d;
     end
-  end
-endmodule
-
-// Testbench Module
-
-`timescale 1ns/1ns
-module tb_johnson_counter;
-  localparam Width= 4;
-  reg clk, rst;
-  wire [Width-1:0] out;
-  integer i;
-  johnson_counter #(
-    .Width(Width)
-  ) dut(
-    .clk(clk), .rst(rst),
-    .out(out)
-  );
-  always #5 clk= ~clk;
-  initial begin
-    clk= 1'b0; rst= 1'b1;
-    #10; rst= 1'b0;
-    for(i= 0; i< 2* Width; i= i+ 1) begin
-      #10;
-    end
-    $finish;
-  end
-  initial begin
-    $dumpfile(".vcd");
-    $dumpvars(0, tb_johnson_counter);
-    $display("Counter Mod= %0d", 2* Width);
-    $display("|TIME|CLK|RST|OUT|");
-    $display("|-|-|-|-|");
-    $monitor("|%0t|%b|%b|%b|", $time, clk, rst, out);
   end
 endmodule

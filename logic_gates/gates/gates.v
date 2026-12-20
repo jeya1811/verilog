@@ -1,5 +1,3 @@
-// Design Module
-
 module gates #(
   parameter Width= 1
 )(
@@ -127,36 +125,4 @@ module xnor_gate #(
   output [Width-1:0] out
 );
   assign out= ~(in0^ in1);
-endmodule
-
-// Testbench Module
-
-`timescale 1ns/1ns
-module tb_gates;
-  localparam Width= 2;
-  reg [Width-1:0] in0, in1;
-  wire [Width-1:0] out_and, out_or, out_buf, out_not;
-  wire [Width-1:0] out_nand, out_nor, out_xor, out_xnor;
-  integer i;
-  gates #(
-    .Width(Width)
-  ) dut(
-    .in0(in0), .in1(in1),
-    .out_and(out_and), .out_or(out_or), .out_buf(out_buf), .out_not(out_not),
-    .out_nand(out_nand), .out_nor(out_nor), .out_xor(out_xor), .out_xnor(out_xnor)
-  );
-  initial begin
-    for(i= 0; i< 2** (2* Width); i= i+ 1) begin
-      {in0, in1}= i[2*Width-1:0]; #10;
-    end
-    $finish;
-  end
-  initial begin
-    $dumpfile(".vcd");
-    $dumpvars(0, tb_gates);
-    $display("Bit Width= %0d", Width);
-    $display("|TIME|IN0|IN1|AND|OR|BUF|NOT|NAND|NOR|XOR|XNOR|");
-    $display("|-|-|-|-|-|-|-|-|-|-|-|");
-    $monitor("|%0t|%b|%b|%b|%b|%b|%b|%b|%b|%b|%b|", $time, in0, in1, out_and, out_or, out_buf, out_not, out_nand, out_nor, out_xor, out_xnor);
-  end
 endmodule

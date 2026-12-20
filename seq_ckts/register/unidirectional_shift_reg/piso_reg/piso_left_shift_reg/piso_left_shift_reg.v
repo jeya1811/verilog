@@ -1,5 +1,3 @@
-// Design Module
-
 module piso_left_shift_reg #(
   parameter Width= 2
 )(
@@ -43,46 +41,5 @@ module d_ff(
     else begin
       q<= d;
     end
-  end
-endmodule
-
-// Testbench Module
-
-`timescale 1ns/1ns
-module tb_piso_left_shift_reg;
-  localparam Width= 4;
-  reg clk, rst;
-  reg load;
-  reg [Width-1:0] in;
-  wire out;
-  integer i, j;
-  piso_left_shift_reg #(
-    .Width(Width)
-  ) dut(
-    .clk(clk), .rst(rst),
-    .load(load),
-    .in(in),
-    .out(out)
-  );
-  always #5  clk= ~clk;
-  initial begin
-    clk= 1'b0; rst= 1'b1;
-    #10; rst= 1'b0;
-    for(i= 0; i< 2** Width; i= i+ 1) begin
-      load= 1'b1; in= i[Width-1:0]; #10;
-      load= 1'b0;
-      for(j= 0; j< Width-1; j= j+ 1) begin
-        #10;
-      end
-    end
-    $finish;
-  end
-  initial begin
-    $dumpfile(".vcd");
-    $dumpvars(0, tb_piso_left_shift_reg);
-    $display("FlipFlop Count= %0d", Width);
-    $display("|TIME|CLK|RST|LOAD|IN|OUT|");
-    $display("|-|-|-|-|-|-|");
-    $monitor("|%0t|%b|%b|%b|%b|%b|", $time, clk, rst, load, in, out);
   end
 endmodule

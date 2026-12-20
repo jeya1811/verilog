@@ -1,5 +1,3 @@
-// Design Module
-
 module alu_8 #(
   parameter Width= 1
 )(
@@ -201,38 +199,4 @@ module right_shift #(
 );
   assign out= in>> 1;
   assign cout= in[0];
-endmodule
-
-// Testbench Module
-
-`timescale 1ns/1ns
-module tb_alu_8;
-  localparam Width= 2;
-  reg [2:0] opcode;
-  reg [Width-1:0] in0, in1;
-  wire [Width-1:0] out;
-  wire zero, carry, sign, overflow;
-  integer i;
-  alu_8 #(
-    .Width(Width)
-  ) dut(
-    .opcode(opcode),
-    .in0(in0), .in1(in1),
-    .out(out),
-    .zero(zero), .carry(carry), .sign(sign), .overflow(overflow)
-  );
-  initial begin
-    for(i= 0; i< 2** (2* Width+ 3); i= i+ 1) begin
-      {opcode, in0, in1}= i[2*Width+2:0]; #10;
-    end
-    $finish;
-  end
-  initial begin
-    $dumpfile(".vcd");
-    $dumpvars(0, tb_alu_8);
-    $display("Bit Width= %0d", Width);
-    $display("|TIME|OPCODE|IN0|IN1|OUT|ZERO|CARRY|SIGN|OVERFLOW|");
-    $display("|-|-|-|-|-|-|-|-|-|");
-    $monitor("|%0t|%b|%b|%b|%b|%b|%b|%b|%b|", $time, opcode, in0, in1, out, zero, carry, sign, overflow);
-  end
 endmodule

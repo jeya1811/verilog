@@ -1,5 +1,3 @@
-// Design Module
-
 module binary_bcd #(
   parameter Width= 2
 )(
@@ -65,37 +63,5 @@ module bcd_to_binary #(
       end
     end
     out= temp[Width-1:0];
-  end
-endmodule
-
-// Testbench Module
-
-`timescale 1ns/1ns
-module tb_binary_bcd;
-  localparam Width= 4;
-  reg [Width-1:0] in;
-  wire [(((Width*1233+4095)/4096)*4)-1:0] out_bcd;
-  wire [Width-1:0] out_binary;
-  integer i;
-  binary_bcd #(
-    .Width(Width)
-  ) dut(
-    .in(in),
-    .out_bcd(out_bcd),
-    .out_binary(out_binary)
-  );
-  initial begin
-    for(i= 0; i< 2** Width; i= i+ 1) begin
-      in= i[Width-1:0]; #10;
-    end
-    $finish;
-  end
-  initial begin
-    $dumpfile(".vcd");
-    $dumpvars(0, tb_binary_bcd);
-    $display("Bit Width= %0d, BCD Width= %0d", Width, (((Width*1233+4095)/4096)*4));
-    $display("|TIME|IN|OUT_BCD|OUT_BINARY|");
-    $display("|-|-|-|-|");
-    $monitor("|%0t|%b|%b|%b|", $time, in, out_bcd, out_binary);
   end
 endmodule

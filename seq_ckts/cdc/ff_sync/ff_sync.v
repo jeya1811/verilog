@@ -1,5 +1,3 @@
-// Design Module
-
 module ff_sync #(
   parameter Width= 1,
   parameter Sync_Stage= 2
@@ -27,41 +25,5 @@ module ff_sync #(
         end
       end
     end
-  end
-endmodule
-
-// Testbench Module
-
-`timescale 1ns/1ns
-module tb_ff_sync;
-  localparam Width= 2;
-  localparam Sync_Stage= 2;
-  reg clk, rst;
-  reg [Width-1:0] in;
-  wire [Width-1:0] out;
-  ff_sync #(
-    .Width(Width),
-    .Sync_Stage(Sync_Stage)
-  ) dut(
-    .clk(clk), .rst(rst),
-    .in(in),
-    .out(out)
-  );
-  always #5 clk= ~clk;
-  initial begin
-    clk= 1'b0; rst= 1'b1; #10;
-    rst= 1'b0; #10;
-    repeat (10) begin
-      in= $random; #10;
-    end
-    $finish;
-  end
-  initial begin
-    $dumpfile(".vcd");
-    $dumpvars(0, tb_ff_sync);
-    $display("Bit Width= %0d, Synchronizer Stage= %0d", Width, Sync_Stage);
-    $display("|CLK|RST|IN|OUT|");
-    $display("|-|-|-|-|");
-    $monitor("|%b|%b|%b|%b|", clk, rst, in, out);
   end
 endmodule

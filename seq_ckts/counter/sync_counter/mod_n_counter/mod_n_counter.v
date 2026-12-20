@@ -1,5 +1,3 @@
-// Design Module
-
 module mod_n_counter #(
   parameter Mod= 2
 )(
@@ -40,38 +38,5 @@ module t_ff(
     else begin
       q<= (t!= 1'b0)? ~q: q;
     end
-  end
-endmodule
-
-// Testbench Module
-
-`timescale 1ns/1ns
-module tb_mod_n_counter;
-  localparam Mod= 10;
-  reg clk, rst;
-  wire [($clog2(Mod))-1:0] out;
-  integer i;
-  mod_n_counter #(
-    .Mod(Mod)
-  ) dut(
-    .clk(clk), .rst(rst),
-    .out(out)
-  );
-  always #5 clk= ~clk;
-  initial begin
-    clk= 1'b0; rst= 1'b1;
-    #10; rst= 1'b0;
-    for(i= 0; i< Mod; i= i+ 1) begin
-      #10;
-    end
-    $finish;
-  end
-  initial begin
-    $dumpfile(".vcd");
-    $dumpvars(0, tb_mod_n_counter);
-    $display("Counter Mod= %0d", Mod);
-    $display("|TIME|CLK|RST|OUT|");
-    $display("|-|-|-|-|");
-    $monitor("|%0t|%b|%b|%b|", $time, clk, rst, out);
   end
 endmodule

@@ -1,5 +1,3 @@
-// Design Module
-
 module hamming_code #(
   parameter Width= 4,
   parameter Parity= 0
@@ -121,41 +119,5 @@ module hamming_decoder #(
     else begin
       out_data= {Width{1'bx}};
     end
-  end
-endmodule
-
-// Testbench Module
-
-`timescale 1ns/1ns
-module tb_hamming_code;
-  localparam Width= 4;
-  localparam Parity= 1;
-  reg [Width-1:0] in_data;
-  wire [(Width+$clog2(Width+$clog2(Width+1)+1)):0] out_code;
-  wire [Width-1:0] out_data;
-  wire [1:0] out_error;
-  integer i;
-  hamming_code #(
-    .Width(Width),
-    .Parity(Parity)
-  ) dut(
-    .in_data(in_data),
-    .out_code(out_code),
-    .out_data(out_data),
-    .out_error(out_error)
-  );
-  initial begin
-    for(i= 0; i< 2** Width; i= i+ 1) begin
-      in_data= i[Width-1:0]; #10;
-    end
-    $finish;
-  end
-  initial begin
-    $dumpfile(".vcd");
-    $dumpvars(0, tb_hamming_code);
-    $display("Bit Width= %0d and Parity= %0s", Width, (Parity!= 0)? "odd": "even");
-    $display("|TIME|IN_DATA|OUT_CODE|OUT_DATA|OUT_ERROR|");
-    $display("|-|-|-|-|-|");
-    $monitor("|%0t|%b|%b|%b|%d|", $time, in_data, out_code, out_data, out_error);
   end
 endmodule

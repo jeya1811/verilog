@@ -1,5 +1,3 @@
-// Design Module
-
 module binary_excess3 #(
   parameter Width= 2
 )(
@@ -72,37 +70,5 @@ module excess3_to_binary #(
       end
     end
     out= temp[Width-1:0];
-  end
-endmodule
-
-// Testbench Module
-
-`timescale 1ns/1ns
-module tb_binary_excess3;
-  localparam Width= 4;
-  reg [Width-1:0] in;
-  wire [(((Width*1233+4095)/4096)*4)-1:0] out_excess3;
-  wire [Width-1:0] out_binary;
-  integer i;
-  binary_excess3 #(
-    .Width(Width)
-  ) dut(
-    .in(in),
-    .out_excess3(out_excess3),
-    .out_binary(out_binary)
-  );
-  initial begin
-    for(i= 0; i< 2** Width; i= i+ 1) begin
-      in= i[Width-1:0]; #10;
-    end
-    $finish;
-  end
-  initial begin
-    $dumpfile(".vcd");
-    $dumpvars(0, tb_binary_excess3);
-    $display("Bit Width= %0d, Excess3 Width= %0d", Width, (((Width*1233+4095)/4096)*4));
-    $display("|TIME|IN|OUT_EXCESS3|OUT_BINARY|");
-    $display("|-|-|-|-|");
-    $monitor("|%0t|%b|%b|%b|", $time, in, out_excess3, out_binary);
   end
 endmodule

@@ -1,5 +1,3 @@
-// Design Module
-
 module seq_det_1101(
   input clk, rst,
   input in,
@@ -106,38 +104,5 @@ module seq_det_overlap(
         out= 1'b0;
       end
     endcase
-  end
-endmodule
-
-// Testbench Module
-
-`timescale 1ns/1ns
-module tb_seq_det_1101;
-  reg clk, rst;
-  reg [7:0] in_seq;
-  reg in;
-  wire out_non_overlap, out_overlap;
-  integer i;
-  seq_det_1101 dut(
-    .clk(clk), .rst(rst),
-    .in(in),
-    .out_non_overlap(out_non_overlap), .out_overlap(out_overlap)
-  );
-  always #5 clk= ~clk;
-  initial begin
-    in_seq= 8'b11011011;
-    clk= 1'b0; rst= 1'b1;
-    #10; rst= 1'b0;
-    for(i= 0; i< 8; i= i+ 1) begin
-      in= in_seq[i]; #10;
-    end
-    $finish;
-  end
-  initial begin
-    $dumpfile(".vcd");
-    $dumpvars(0, tb_seq_det_1101);
-    $display("TIME|CLK|RST|IN|OUT_NON_OVERLAP|OUT_OVERLAP|");
-    $display("|-|-|-|-|-|-|");
-    $monitor("|%0t|%b|%b|%b|%b|%b|", $time, clk, rst, in, out_non_overlap, out_overlap);
   end
 endmodule

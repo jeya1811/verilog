@@ -1,5 +1,3 @@
-// Design Module
-
 module decade_counter(
   input clk, rst,
   output [3:0] out
@@ -38,34 +36,5 @@ module t_ff(
     else begin
       q<= (t!= 1'b0)? ~q: q;
     end
-  end
-endmodule
-
-// Testbench Module
-
-`timescale 1ns/1ns
-module tb_decade_counter;
-  reg clk, rst;
-  wire [3:0] out;
-  integer i;
-  decade_counter dut(
-    .clk(clk), .rst(rst),
-    .out(out)
-  );
-  always #5 clk= ~clk;
-  initial begin
-    clk= 1'b0; rst= 1'b1;
-    #10; rst= 1'b0;
-    for(i= 0; i< 10; i= i+ 1) begin
-      #10;
-    end
-    $finish;
-  end
-  initial begin
-    $dumpfile(".vcd");
-    $dumpvars(0, tb_decade_counter);
-    $display("|TIME|CLK|RST|OUT|");
-    $display("|-|-|-|-|");
-    $monitor("|%0t|%b|%b|%b|", $time, clk, rst, out);
   end
 endmodule

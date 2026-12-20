@@ -2,27 +2,29 @@
 
 module ff_sync #(
   parameter Width= 1,
-  parameter FF_Count= 2
+  parameter Sync_Stage= 2
 )(
   input clk, rst,
   input [Width-1:0] in,
   output [Width-1:0] out
 );
   integer i;
-  reg [Width-1:0] sync [FF_Count-1:0];
-  assign out= sync[FF_Count-1];
+  reg [Width-1:0] sync [Sync_Stage-1:0];
+  assign out= sync[Sync_Stage-1];
   always @(posedge clk or posedge rst) begin
     if(rst!= 1'b0) begin
-      for(i= 0; i< FF_Count; i= i+ 1) begin    
-        sync[i]<= 'b0;
+      for(i= 0; i< Sync_Stage; i= i+ 1) begin
+        sync[i]<= 1'b0;
       end
     end
     else begin
-      for(i= 0; i< FF_Count; i= i+ 1) begin
-        if(i== 0)
+      for(i= 0; i< Sync_Stage; i= i+ 1) begin
+        if(i== 0) begin
           sync[i]<= in;
-        else
+        end
+        else begin
           sync[i]<= sync[i-1];
+        end
       end
     end
   end
@@ -33,13 +35,13 @@ endmodule
 `timescale 1ns/1ns
 module tb_ff_sync;
   localparam Width= 2;
-  localparam FF_Count= 2;
+  localparam Sync_Stage= 2;
   reg clk, rst;
   reg [Width-1:0] in;
   wire [Width-1:0] out;
   ff_sync #(
     .Width(Width),
-    .FF_Count(FF_Count)
+    .Sync_Stage(Sync_Stage)
   ) dut(
     .clk(clk), .rst(rst),
     .in(in),
@@ -57,7 +59,7 @@ module tb_ff_sync;
   initial begin
     $dumpfile(".vcd");
     $dumpvars(0, tb_ff_sync);
-    $display("Bit Width= %0d, Flop Count= %0d", Width, FF_Count);
+    $display("Bit Width= %0d, Synchronizer Stage= %0d", Width, Sync_Stage);
     $display("|CLK|RST|IN|OUT|");
     $display("|-|-|-|-|");
     $monitor("|%b|%b|%b|%b|", clk, rst, in, out);

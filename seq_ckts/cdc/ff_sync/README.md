@@ -1,6 +1,6 @@
 # Flip Flop Synchronizer
 
-Bit Width= 2, Flop Count= 2
+Bit Width= 2, Synchronizer Stage= 2
 |CLK|RST|IN|OUT|
 |-|-|-|-|
 |0|1|xx|00|
